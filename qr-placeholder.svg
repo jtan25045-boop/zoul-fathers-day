@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+<rect width="180" height="180" rx="18" fill="#fff"/>
+<g fill="#1f2423">
+<path d="M14 14h52v52H14zM24 24v32h32V24zM34 34h12v12H34z" fill-rule="evenodd"/>
+<path d="M114 14h52v52h-52zM124 24v32h32V24zM134 34h12v12h-12z" fill-rule="evenodd"/>
+<path d="M14 114h52v52H14zM24 124v32h32v-32zM34 134h12v12H34z" fill-rule="evenodd"/>
+<path d="M82 18h12v12H82zm18 0h8v18h-8zM76 40h24v10H76zm12 18h16v12H88zM76 78h14v14H76zm20 0h12v12H96zm20 0h16v12h-16zm22 0h12v12h-12zM78 100h12v16H78zm18 0h16v12H96zm24 0h12v26h-12zm18 0h12v12h-12zm-60 26h14v14H78zm22-6h12v12h-12zm0 20h12v22h-12zm20-4h14v14h-14zm20-14h20v12h-20zm4 20h12v20h-12z"/>
+</g>
+<rect x="75" y="75" width="30" height="30" rx="8" fill="#d6df21"/>
+<text x="90" y="95" font-family="Arial, sans-serif" font-weight="700" font-size="12" text-anchor="middle" fill="#1f2423">ZOUL</text>
+</svg>

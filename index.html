@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+  <meta name="theme-color" content="#d6df21" />
+  <title>爸气挥拍，爱要大声说｜ZOUL 众乐运动</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="app-shell">
+  <main class="phone" id="app">
+    <div class="toast" id="toast">已提交</div>
+    <span class="decor-dot dot-one"></span><span class="decor-dot dot-two"></span><span class="decor-dot dot-three"></span>
+
+    <!-- 页面 1：首页 -->
+    <section class="page active" data-page="home">
+      <header class="topbar">
+        <picture><source srcset="assets/zoul-logo.webp" type="image/webp"><img class="brand-logo" src="assets/zoul-logo.png" alt="ZOUL All In Pickleball"></picture>
+        <span class="page-counter">01 / 06</span>
+      </header>
+      <p class="eyebrow">Father's Day · ZOUL</p>
+      <h1>“爸气”挥拍<span class="highlight">爱要大声说</span></h1>
+      <p class="lead">写下想对爸爸说的话<br>解锁你的父亲节幸运好礼</p>
+      <div class="hero-visual">
+        <picture><source srcset="assets/father-child-pickleball.webp" type="image/webp"><img class="scene" src="assets/father-child-pickleball.jpg" alt="父亲与孩子一起打匹克球"></picture>
+        <picture><source srcset="assets/zoul-ball.webp" type="image/webp"><img class="hero-ball" src="assets/zoul-ball.png" alt="ZOUL 匹克球"></picture>
+        <span class="hero-tag">一拍即合，众乐匹克球</span>
+      </div>
+      <button class="primary" data-go="wall">开始表白</button>
+      <div class="step-note"><span></span>完成整个体验约 60—90 秒<span></span></div>
+    </section>
+
+    <!-- 页面 2：表白墙 -->
+    <section class="page" data-page="wall">
+      <header class="topbar">
+        <button class="back-btn" data-go="home">← 返回</button><span class="page-counter">02 / 06</span>
+      </header>
+      <p class="eyebrow">写给爸爸的话</p>
+      <h2>有些话，平时不好意思说。<br><span class="highlight">趁这个父亲节，认真写给他。</span></h2>
+      <div class="card" style="margin-top:17px">
+        <label class="form-label" for="messageInput">你的表白文字</label>
+        <textarea id="messageInput" maxlength="88" placeholder="爸爸，我想对你说……"></textarea>
+        <div class="char-count"><span id="charCount">0</span> / 88</div>
+        <div class="choice-group">
+          <label class="publish-choice"><input type="radio" name="publish" value="private" checked><span>🔒 仅生成自己的表白卡</span></label>
+          <label class="publish-choice"><input type="radio" name="publish" value="anonymous"><span>✨ 匿名发布到表白墙</span></label>
+          <label class="publish-choice"><input type="radio" name="publish" value="nickname"><span>🏓 使用昵称发布到表白墙</span></label>
+        </div>
+        <div id="nicknameWrap" class="hidden" style="margin-top:10px"><input type="text" id="nicknameInput" maxlength="12" placeholder="输入昵称，最多 12 个字"></div>
+        <div class="photo-row">
+          <label class="photo-trigger" for="photoInput">＋</label>
+          <input class="hidden" id="photoInput" type="file" accept="image/*">
+          <div class="photo-copy">
+            <b style="font-size:12px">可选：上传家庭照片</b>
+            <p class="caption">照片只用于生成你自己的分享卡，不会默认公开。</p>
+          </div>
+        </div>
+        <button id="submitMessage" class="primary" style="margin-top:14px">提交表白，获得 1 次抽奖机会</button>
+      </div>
+      <div class="wall-head"><h3>父亲节表白墙</h3><span class="caption">温暖上浮中</span></div>
+      <div class="wall-list" id="wallList"></div>
+      <button class="secondary" data-go="quiz" style="margin-top:6px">继续：轻量问答</button>
+    </section>
+
+    <!-- 页面 3：轻量问答 -->
+    <section class="page" data-page="quiz">
+      <header class="topbar"><button class="back-btn" data-go="wall">← 返回</button><span class="page-counter">03 / 06</span></header>
+      <p class="eyebrow">轻量问答 · 没有标准答案</p>
+      <h2>你有多久没有<br><span class="highlight">好好了解爸爸了？</span></h2>
+      <div class="quiz-progress" id="quizProgress"><i class="on"></i><i></i><i></i></div>
+      <div class="card question-card">
+        <div class="question-index" id="questionIndex">QUESTION 01</div>
+        <h3 id="questionTitle"></h3>
+        <div class="options" id="options"></div>
+      </div>
+      <picture><source srcset="assets/zoul-mascot.webp" type="image/webp"><img class="quiz-mascot" src="assets/zoul-mascot.png" alt="ZOUL 品牌 IP"></picture>
+      <button id="nextQuestion" class="primary" disabled>选择一个答案</button>
+    </section>
+
+    <!-- 页面 3.5：问答完成引导 -->
+    <section class="page" data-page="quizDone">
+      <header class="topbar"><button class="back-btn" data-go="quiz">← 返回</button><span class="page-counter">03 / 06</span></header>
+      <p class="eyebrow">QUESTION COMPLETE</p>
+      <h2>你和爸爸之间，<br><span class="highlight">可能不常表达。</span></h2>
+      <div class="result-mini">但每一份关心，都藏在日常里。<br>现在，解锁一次父亲节幸运抽奖吧。</div>
+      <picture><source srcset="assets/zoul-mascot.webp" type="image/webp"><img class="quiz-mascot" src="assets/zoul-mascot.png" alt="ZOUL 品牌 IP"></picture>
+      <button class="primary" data-go="wheel">去转好运</button>
+    </section>
+
+    <!-- 页面 4：幸运转盘 -->
+    <section class="page" data-page="wheel">
+      <header class="topbar"><button class="back-btn" data-go="quizDone">← 返回</button><span class="page-counter">04 / 06</span></header>
+      <p class="eyebrow">幸运转盘</p>
+      <h2>为爸爸转一次<span class="highlight">轻轻的好运</span></h2>
+      <div class="wheel-wrap">
+        <div class="wheel-pointer"></div>
+        <canvas id="wheelCanvas" width="720" height="720"></canvas>
+        <div class="wheel-center">ZOUL<br>好运</div>
+      </div>
+      <div class="chance">当前剩余机会 <b id="chanceCount">0</b> 次</div>
+      <button id="spinBtn" class="primary">为爸爸转一次好运</button>
+      <button class="rule-link" data-open-rules>查看活动规则</button>
+      <div class="prize-badges"><span>ZOUL 匹克球</span><span>品牌护腕</span><span>电子表白卡</span><span>谢谢参与</span></div>
+    </section>
+
+    <!-- 页面 5：中奖 / 未中奖结果 -->
+    <section class="page" data-page="result">
+      <header class="topbar"><button class="back-btn" data-go="wheel">← 返回转盘</button><span class="page-counter">05 / 06</span></header>
+      <div class="sparkles" id="sparkles"></div>
+      <div class="result-icon" id="resultIcon">💛</div>
+      <h2 class="result-title" id="resultTitle">谢谢你的认真表达。</h2>
+      <p class="result-copy" id="resultCopy">陪伴本身，就是送给爸爸最好的礼物。</p>
+      <div class="result-prize" id="resultPrize">父亲节电子表白卡</div>
+      <div class="btn-stack">
+        <button class="primary" data-go="share">生成我的父亲节表白卡</button>
+        <button class="ghost" data-open-rules>查看活动规则</button>
+        <button class="ghost" data-go="wall">返回表白墙</button>
+      </div>
+    </section>
+
+    <!-- 页面 6：专属表白卡 -->
+    <section class="page" data-page="share">
+      <header class="topbar"><button class="back-btn" data-go="result">← 返回</button><span class="page-counter">06 / 06</span></header>
+      <p class="eyebrow">专属父亲节表白卡</p>
+      <h2>一份温暖的心意，<br><span class="highlight">分享给最有“爸气”的他。</span></h2>
+      <div class="card-stage"><canvas id="shareCanvas" width="750" height="1125"></canvas></div>
+      <p class="caption share-tips">微信内可长按图片保存；下方按钮适用于浏览器下载。</p>
+      <div class="share-actions">
+        <button class="primary" id="downloadCard">保存表白卡</button>
+        <button class="ghost" data-go="wall">看看表白墙</button>
+      </div>
+    </section>
+
+    <!-- 活动规则弹窗 -->
+    <div class="modal" id="rulesModal" aria-hidden="true">
+      <div class="modal-panel">
+        <div class="modal-title"><h3>父亲节活动规则</h3><button class="close-modal" data-close-rules>×</button></div>
+        <div class="rules">
+          <p><b>参与方式：</b>提交一段想对爸爸说的话，可获得 1 次抽奖机会；完成轻量问答，再获得 1 次机会。</p>
+          <p><b>抽奖次数：</b>每位用户最多 2 次。中奖结果以活动系统记录为准。</p>
+          <p><b>奖品设置：</b>ZOUL 匹克球、品牌护腕、父亲节电子表白卡及谢谢参与。实物奖品限量，活动结束后按页面提示登记领取。</p>
+          <p><b>隐私提示：</b>家庭照片只用于生成用户自己的表白卡，不会默认发布到公开表白墙。公开内容仅展示昵称或匿名名称、表白文字与随机小图标。</p>
+        </div>
+        <div class="dev-tip">当前文件为前端演示版。正式上线时，请将抽奖名额、跨用户去重、中奖登记与表白墙内容接入服务端接口。</div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
